@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F4ED">
+<meta name="description" content="40 个生活里的选择，找到那朵一直在你身上的花。">
+<title>测测你的潜性格对应的花</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg%3E%3Ccircle cx='50' cy='30' r='12' fill='%23EFC6D4'/%3E%3Ccircle cx='70' cy='44' r='12' fill='%23EFC6D4'/%3E%3Ccircle cx='62' cy='66' r='12' fill='%23EFC6D4'/%3E%3Ccircle cx='38' cy='66' r='12' fill='%23EFC6D4'/%3E%3Ccircle cx='30' cy='44' r='12' fill='%23EFC6D4'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23C0965A'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* ============ 基础 ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F4ED;
+  --paper:#FFFDF8;
+  --ink:#1F2C26;
+  --ink-2:#55655C;
+  --ink-3:#96A198;
+  --line:#E8E1D3;
+  --line-soft:#F0EADE;
+  --green:#2F6B52;
+  --green-2:#4B866B;
+  --green-soft:#E6EFE8;
+  --gold:#BE9557;
+  --rose:#D98A93;
+  --shadow:0 18px 50px -22px rgba(34,54,43,.22);
+  --serif:"Songti SC","Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","SimSun","STSong",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(760px 420px at 8% -6%, #ECF2E8 0%, rgba(236,242,232,0) 62%),
+    radial-gradient(680px 480px at 98% 2%, #F7EAE4 0%, rgba(247,234,228,0) 58%),
+    radial-gradient(900px 500px at 50% 108%, #F1EFE2 0%, rgba(241,239,226,0) 60%),
+    var(--bg);
+  min-height:100vh;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:#DCEBE0;color:#1F2C26}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit}
+img,svg{display:block}
+.screen{display:none;min-height:100vh;min-height:100dvh}
+.screen.active{display:block}
+.screen.active.home{display:flex}
+.screen.active.loading{display:flex;flex-direction:column}
+.screen:not(.active){display:none!important}
+.screen.active > *{animation:rise .55s cubic-bezier(.22,.8,.24,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ============ 首页 ============ */
+.home{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(28px,7vh,72px) 24px calc(30px + env(safe-area-inset-bottom));
+  position:relative;overflow:hidden;
+}
+.deco{position:absolute;pointer-events:none;opacity:.9}
+.deco-1{width:340px;height:340px;left:-140px;top:-90px;border-radius:50%;
+  background:radial-gradient(circle at 60% 40%,#E9F0E4,rgba(233,240,228,0) 68%)}
+.deco-2{width:380px;height:380px;right:-170px;bottom:-120px;border-radius:50%;
+  background:radial-gradient(circle at 40% 50%,#F6E7E1,rgba(246,231,225,0) 66%)}
+.home-inner{width:100%;max-width:600px;position:relative;z-index:2;text-align:center}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:10.5px;letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase;
+  white-space:nowrap;
+  margin-bottom:clamp(26px,5vh,44px);
+}
+.brand::before,.brand::after{content:"";width:26px;height:1px;background:var(--line)}
+.title{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(30px,7.6vw,56px);line-height:1.28;letter-spacing:.02em;
+  color:var(--ink);
+}
+.title em{
+  font-style:normal;color:var(--green);position:relative;display:inline-block;
+}
+.title em::after{
+  content:"";position:absolute;left:-2%;right:-2%;bottom:6%;height:34%;
+  background:linear-gradient(90deg,rgba(160,196,170,.34),rgba(200,220,196,.5));
+  border-radius:4px;z-index:-1;
+}
+.title .br{display:block;height:.18em}
+.subtitle{
+  margin:clamp(16px,3vh,24px) auto 0;max-width:24em;
+  font-size:clamp(13.5px,3.6vw,15.5px);line-height:2;color:var(--ink-2);letter-spacing:.02em;
+}
+.flower-strip{
+  display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,2vw,14px);
+  margin:clamp(22px,4.4vh,36px) 0 clamp(24px,4.6vh,40px);
+  opacity:.92;
+}
+.flower-strip svg{filter:saturate(.9);height:auto}
+.flower-strip svg:nth-child(1){width:38px}
+.flower-strip svg:nth-child(2){width:50px}
+.flower-strip svg:nth-child(3){width:64px}
+.flower-strip svg:nth-child(4){width:50px}
+.flower-strip svg:nth-child(5){width:38px}
+
+/* 兑换码 */
+.gate{
+  width:100%;max-width:380px;margin:0 auto;
+  background:rgba(255,253,248,.86);
+  border:1px solid rgba(232,225,211,.9);
+  border-radius:20px;
+  padding:22px 22px 20px;
+  box-shadow:0 16px 40px -26px rgba(34,54,43,.4);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  transition:opacity .4s ease,transform .4s ease;
+}
+.gate-label{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:12px;letter-spacing:.18em;color:var(--ink-3);margin-bottom:14px;
+}
+.gate-label .dot{width:5px;height:5px;border-radius:50%;background:var(--green-2);opacity:.7}
+.code-input{
+  width:100%;height:48px;border-radius:12px;
+  border:1px solid var(--line);background:#FBF8F2;
+  text-align:center;font-size:16px;letter-spacing:.16em;color:var(--ink);
+  outline:none;transition:border-color .25s,background .25s,box-shadow .25s;
+}
+.code-input::placeholder{letter-spacing:.08em;color:#B7BEB5;font-size:13px}
+.code-input:focus{border-color:#9CBFA6;background:#FFFEFB;box-shadow:0 0 0 4px rgba(120,162,134,.13)}
+.btn-primary{
+  width:100%;height:50px;margin-top:12px;border-radius:12px;
+  background:var(--green);color:#FBFDF9;
+  font-size:15px;letter-spacing:.12em;
+  box-shadow:0 10px 24px -12px rgba(47,107,82,.62);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary:hover{background:#2A6049;box-shadow:0 14px 28px -12px rgba(47,107,82,.6)}
+.btn-primary:active{transform:scale(.985)}
+.btn-primary[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none}
+.gate-msg{
+  min-height:18px;margin-top:10px;font-size:12px;line-height:1.6;color:#B4675F;letter-spacing:.02em;
+  transition:opacity .2s;
+}
+.gate-msg.ok{color:var(--green)}
+.gate-hint{margin-top:12px;font-size:11px;color:var(--ink-3);letter-spacing:.04em;line-height:1.7}
+.shake{animation:shake .36s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+
+.gate.unlocked{
+  opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;
+  max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0;border-width:0;overflow:hidden;
+  transition:opacity .4s ease,transform .4s ease,max-height .45s ease,padding .45s ease,margin .45s ease;
+}
+.enter-wrap{max-width:380px;margin:0 auto;display:none}
+.enter-wrap.show{display:block;animation:rise .5s cubic-bezier(.22,.8,.24,1) both}
+.btn-enter{
+  width:100%;height:54px;border-radius:14px;
+  background:var(--green);color:#FBFDF9;
+  font-size:16px;letter-spacing:.2em;
+  box-shadow:0 14px 30px -14px rgba(47,107,82,.7);
+}
+.unlock-note{
+  margin-top:12px;font-size:11.5px;color:var(--ink-3);letter-spacing:.08em;
+}
+
+.meta{
+  margin-top:clamp(24px,4.6vh,40px);
+  font-size:11px;letter-spacing:.14em;color:var(--ink-3);
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta i{width:3px;height:3px;border-radius:50%;background:#C6CDC4;font-style:normal}
+
+/* ============ 答题页 ============ */
+.quiz{padding:0 0 calc(28px + env(safe-area-inset-bottom))}
+.quiz-top{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg,rgba(247,244,237,.96),rgba(247,244,237,.82) 70%,rgba(247,244,237,0));
+  padding:calc(14px + env(safe-area-inset-top)) 0 18px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.progress{
+  width:min(680px,calc(100% - 48px));margin:0 auto;height:3px;
+  background:#E4DDCF;border-radius:99px;overflow:hidden;
+}
+.progress .bar{
+  height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#8FB69C,#2F6B52 70%);
+  transition:width .45s cubic-bezier(.3,.9,.3,1);
+}
+.qmeta{
+  width:min(680px,calc(100% - 48px));margin:10px auto 0;
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:11px;letter-spacing:.16em;color:var(--ink-3);
+}
+.qmeta .now{font-family:var(--serif);font-size:15px;color:var(--ink-2);letter-spacing:.06em}
+.qmeta .now b{font-size:20px;color:var(--green);font-weight:600}
+
+.qwrap{width:min(680px,calc(100% - 48px));margin:clamp(20px,4vh,44px) auto 0}
+.qnum{
+  font-family:var(--serif);font-size:12px;letter-spacing:.24em;color:var(--gold);
+  margin-bottom:14px;
+}
+.qtitle{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(19px,4.8vw,24px);line-height:1.7;letter-spacing:.01em;
+  color:var(--ink);margin-bottom:clamp(22px,4vh,32px);
+  min-height:2.6em;
+}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{
+  display:flex;align-items:flex-start;gap:14px;
+  width:100%;text-align:left;
+  padding:17px 20px 17px 17px;
+  background:rgba(255,253,248,.9);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 6px 18px -16px rgba(34,54,43,.5);
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .2s ease;
+  animation:rise .42s cubic-bezier(.22,.8,.24,1) both;
+}
+.opt:hover{transform:translateY(-2px);border-color:#CFDCCB;background:#FFFEFB;box-shadow:0 12px 26px -18px rgba(34,54,43,.55)}
+.opt:active{transform:translateY(0) scale(.994)}
+.opt .key{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;letter-spacing:.04em;color:#8C978D;
+  background:#F3EFE4;border:1px solid #E6DFD0;
+  transition:all .18s ease;margin-top:1px;
+}
+.opt .txt{font-size:clamp(13.8px,3.6vw,15.5px);line-height:1.75;color:#3B4A42;padding-top:2px;text-wrap:pretty}
+.opt:hover .key{background:var(--green-soft);border-color:#CBDFD0;color:var(--green)}
+.opt.chosen{background:#EDF4EE;border-color:#A8C8B4;box-shadow:0 10px 26px -18px rgba(47,107,82,.6)}
+.opt.chosen .key{background:var(--green);border-color:var(--green);color:#fff}
+.opt.chosen .txt{color:#254334}
+
+.quiz-foot{
+  width:min(680px,calc(100% - 48px));margin:clamp(24px,4vh,36px) auto 0;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.btn-ghost{
+  font-size:12px;letter-spacing:.1em;color:var(--ink-3);
+  padding:9px 4px;transition:color .2s;
+}
+.btn-ghost:hover{color:var(--green)}
+.btn-ghost[disabled]{opacity:0;pointer-events:none}
+.quiz-tip{font-size:11px;color:#B4BCB2;letter-spacing:.08em}
+
+/* 分析中 */
+.loading{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:100vh;min-height:100dvh;padding:30px;
+}
+.loading svg{width:92px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading p{margin-top:28px;font-family:var(--serif);font-size:15px;letter-spacing:.22em;color:var(--ink-2)}
+.loading .dots::after{content:"";animation:dots 1.4s steps(4,end) infinite}
+@keyframes dots{0%{content:""}25%{content:"·"}50%{content:"··"}75%{content:"···"}100%{content:""}}
+
+/* ============ 结果页 ============ */
+.result{padding:calc(26px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+.result-inner{width:min(440px,100%);margin:0 auto}
+.result-eyebrow{
+  text-align:center;font-size:11px;letter-spacing:.3em;color:var(--ink-3);
+  margin-bottom:16px;
+}
+.card{
+  position:relative;overflow:hidden;
+  background:var(--paper);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:26px;
+  padding:32px 26px 24px;
+  box-shadow:var(--shadow);
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:160px;z-index:0;
+  background:radial-gradient(120% 100% at 50% 0%,var(--card-glow,#F2F6EF) 0%,rgba(255,253,248,0) 72%);
+}
+.card > *{position:relative;z-index:1}
+.card-no{
+  text-align:center;font-size:10px;letter-spacing:.28em;color:#A9B3AA;
+}
+.card-flower{display:flex;justify-content:center;margin:10px 0 6px}
+.card-flower svg{width:132px;height:132px;filter:drop-shadow(0 10px 16px rgba(60,80,66,.10))}
+.card-name{
+  text-align:center;font-family:var(--serif);font-size:36px;font-weight:600;letter-spacing:.14em;
+  color:var(--ink);line-height:1.2;
+}
+.card-en{
+  text-align:center;margin-top:6px;font-family:var(--serif);font-style:italic;
+  font-size:11.5px;letter-spacing:.14em;color:#A0A9A0;
+}
+.card-keys{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:16px 0 4px;
+}
+.chip{
+  font-size:11px;letter-spacing:.06em;color:#4E6356;
+  padding:5px 11px;border-radius:99px;
+  background:#F1F5EE;border:1px solid #E2EBDF;
+}
+.card-line{
+  margin:20px auto 0;max-width:100%;
+  text-align:center;font-family:var(--serif);
+  font-size:15.5px;line-height:1.95;color:var(--green);
+  letter-spacing:.02em;text-wrap:balance;
+}
+.card-line::before{content:"「";color:#B9C9BC}
+.card-line::after{content:"」";color:#B9C9BC}
+.hr{
+  height:1px;margin:24px 0;background:linear-gradient(90deg,rgba(232,225,211,0),#E3DACB 22%,#E3DACB 78%,rgba(232,225,211,0));
+}
+.sec{margin-bottom:22px}
+.sec h4{
+  display:flex;align-items:center;gap:9px;
+  font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.16em;
+  color:#3C5145;margin-bottom:9px;
+}
+.sec h4::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--green-2);opacity:.75}
+.sec p{font-size:14px;line-height:2;color:#4C5B52;letter-spacing:.01em}
+.egg{
+  background:linear-gradient(135deg,#FBF6E8,#F8F2E1);
+  border:1px solid #F1E7CD;
+  border-radius:16px;padding:16px 16px 14px;
+}
+.egg h4{color:#8A6C36}
+.egg h4::before{background:#D6B36B}
+.egg p{color:#6E5C39}
+.match-row{
+  display:flex;align-items:center;gap:10px;margin-top:2px;
+  font-size:11.5px;color:#939E95;letter-spacing:.04em;
+}
+.match-track{flex:1;height:5px;border-radius:99px;background:#EDEAE0;overflow:hidden}
+.match-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#A9C9B2,#5D8E70);width:0;transition:width .9s cubic-bezier(.25,.9,.3,1) .2s}
+.card-foot{
+  margin-top:22px;padding-top:14px;border-top:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:9.5px;letter-spacing:.16em;color:#B3BBB2;
+}
+.card-foot .logo{display:flex;align-items:center;gap:6px;color:#9DA79E}
+.card-foot .logo i{width:4px;height:4px;border-radius:50%;background:var(--gold);font-style:normal}
+
+.also{
+  margin-top:18px;background:rgba(255,253,248,.72);
+  border:1px solid var(--line);border-radius:18px;padding:18px 20px;
+}
+.also h5{font-size:11px;letter-spacing:.2em;color:var(--ink-3);font-weight:400;margin-bottom:12px}
+.also-list{display:flex;flex-direction:column;gap:10px}
+.also-item{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-2)}
+.also-item svg{width:22px;height:22px;flex:0 0 auto}
+.also-item .nm{width:4.2em;letter-spacing:.06em;color:#46564C}
+.also-item .track{flex:1;height:3px;border-radius:99px;background:#EDE9DF;overflow:hidden}
+.also-item .fill{height:100%;border-radius:99px;background:#CFDCCB}
+.also-item .pc{width:2.6em;text-align:right;color:#A3ACA2;font-size:11px}
+
+.result-actions{
+  margin-top:22px;display:flex;flex-direction:column;gap:10px;
+}
+.btn-row{display:flex;gap:10px}
+.btn-outline{
+  flex:1;height:48px;border-radius:12px;
+  border:1px solid #D9D2C4;background:rgba(255,253,248,.8);
+  font-size:13px;letter-spacing:.1em;color:#4C5C52;
+  transition:background .2s,border-color .2s,transform .16s;
+}
+.btn-outline:hover{background:#FFFDF8;border-color:#C9C2B2}
+.btn-outline:active{transform:scale(.99)}
+.btn-solid{
+  flex:1;height:48px;border-radius:12px;background:var(--green);color:#FBFDF9;
+  font-size:13px;letter-spacing:.1em;
+  box-shadow:0 12px 24px -14px rgba(47,107,82,.7);
+  transition:transform .16s,background .2s;
+}
+.btn-solid:hover{background:#2A6049}
+.btn-solid:active{transform:scale(.99)}
+.toast{
+  position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px);
+  background:rgba(31,44,38,.92);color:#F3F6F1;
+  font-size:12.5px;letter-spacing:.06em;
+  padding:11px 18px;border-radius:99px;
+  opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;
+  z-index:60;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.flowerbook{
+  margin-top:20px;border-top:1px solid var(--line-soft);padding-top:18px;
+}
+.flowerbook h5{font-size:11px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:14px;font-weight:400;text-align:center}
+.book-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px}
+.book-item{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.88;width:52px}
+.book-item.on{opacity:1}
+.book-item.on span{color:var(--green);font-weight:600}
+.book-item svg{width:36px;height:36px}
+.book-item span{font-size:10.5px;letter-spacing:.06em;color:#7C8A80}
+
+/* 桌面端：答题区更通透 */
+@media (min-width:900px){
+  .qtitle{font-size:26px}
+  .opt{padding:19px 22px 19px 20px}
+  .card{padding:38px 34px 28px}
+  .card-flower svg{width:146px;height:146px}
+}
+/* 超小屏 */
+@media (max-height:680px){
+  .flower-strip{margin:18px 0}
+  .subtitle{margin-top:14px}
+  .brand{margin-bottom:18px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== 1. 首页 ===== -->
+  <section class="screen home active" id="screen-home">
+    <div class="deco deco-1"></div>
+    <div class="deco deco-2"></div>
+    <div class="home-inner">
+      <div class="brand">Flower Personality · 潜性格花谱</div>
+      <h1 class="title">测测你的<br><em>潜性格</em>对应的花</h1>
+      <p class="subtitle">40 个生活里的微小选择，<br>找到那朵一直没有被叫出名字的花。</p>
+      <div class="flower-strip" id="flowerStrip"></div>
+
+      <div class="gate" id="gate">
+        <div class="gate-label"><span class="dot"></span>请输入兑换码解锁测试<span class="dot"></span></div>
+        <input class="code-input" id="codeInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="16" placeholder="兑换码（不区分大小写）" aria-label="兑换码">
+        <button class="btn-primary" id="unlockBtn">解 锁 测 试</button>
+        <p class="gate-msg" id="gateMsg" role="status"></p>
+        <p class="gate-hint">兑换码解锁后，本机可直接重复测试。</p>
+      </div>
+
+      <div class="enter-wrap" id="enterWrap">
+        <button class="btn-enter" id="startBtn">开 始 测 试</button>
+        <p class="unlock-note">已解锁 · 共 40 题 · 约 6 分钟</p>
+      </div>
+
+      <div class="meta">
+        <span><i></i>17 种花型</span>
+        <span><i></i>40 道生活题</span>
+        <span><i></i>无需注册</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. 答题页 ===== -->
+  <section class="screen quiz" id="screen-quiz">
+    <div class="quiz-top">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="qmeta">
+        <span class="now"><b id="qNow">01</b> / 40</span>
+        <span id="qPhase">潜性格坐标 · 采集中</span>
+      </div>
+    </div>
+    <div class="qwrap">
+      <div class="qnum" id="qNum">QUESTION 01</div>
+      <h2 class="qtitle" id="qTitle"></h2>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="btn-ghost" id="backBtn">← 上一题</button>
+      <span class="quiz-tip">凭第一反应作答</span>
+    </div>
+  </section>
+
+  <!-- ===== 3. 分析中 ===== -->
+  <section class="screen loading" id="screen-loading">
+    <div id="loadingFlower"></div>
+    <p>正在辨认你的花<span class="dots"></span></p>
+  </section>
+
+  <!-- ===== 4. 结果页 ===== -->
+  <section class="screen result" id="screen-result">
+    <div class="result-inner" id="resultInner"></div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   数据与逻辑
+   ========================================================= */
+/* ================= 17 种花 ================= */
+const FLOWERS = [
+  {
+    id:'牡丹', en:'Paeonia suffruticosa', latin:'Paeonia', club:'A', no:1,
+    keys:['气场','慷慨','要体面'],
+    line:'你不是爱出风头，你只是不允许自己活得潦草。',
+    why:'你不太会把自己缩起来。人群里你自然会成为被看见的那一个，不是因为爱抢，而是你天生有一种把场面撑住的能力。你要的从来不是赢，是体面——事情要办得漂亮，人要被好好对待。',
+    strength:'你是天生的「定场者」：越是混乱的场合，你越能稳住所有人的情绪，让事情有个像样的收尾。',
+    egg:'你挑礼物的时候最舍得花钱，但你绝不承认自己在乎仪式感。',
+    glow:'#FBF0F1', accent:'#D98A93',
+    svg:{type:'petals', layers:[
+      {n:6,rx:26,ry:30,dist:30,rot:0,fill:'#F0C3CC'},
+      {n:6,rx:22,ry:26,dist:23,rot:30,fill:'#E9AEBF'},
+      {n:5,rx:16,ry:20,dist:15,rot:12,fill:'#DE93A8'}
+    ], center:{r:9,fill:'#F6E3C8'}}
+  },
+  {
+    id:'洋甘菊', en:'Matricaria chamomilla', latin:'Chamomile', club:'B', no:2,
+    keys:['共情','安抚','不声张'],
+    line:'你把温柔给了所有人，记得也留一点给自己。',
+    why:'你身上有一种让人放松的能力。别人跟你说话会不自觉放低声音，因为你不急着评判，也不急着给建议。你的温柔不是软弱，是耐心——你愿意等一个人把话说完，也愿意等一件事慢慢变好。',
+    strength:'你能听懂别人没说出口的那半句话，是很多人情绪上的「安全屋」。',
+    egg:'你常常是群里那个半夜还在线的人，可你自己的难过，总是自己消化掉。',
+    glow:'#FBF9EC', accent:'#D8B65E',
+    svg:{type:'petals', layers:[
+      {n:13,rx:9,ry:22,dist:26,rot:0,fill:'#FFFDF6',opacity:0.97}
+    ], center:{r:10,fill:'#E8C25F',r2:5.5,fill2:'#D8AC40'}}
+  },
+  {
+    id:'郁金香', en:'Tulipa gesneriana', latin:'Tulipa', club:'D', no:3,
+    keys:['分寸','审美','克制'],
+    line:'你的克制不是冷淡，是把热烈收拾得很干净。',
+    why:'你热烈，但从不失态。你清楚什么时候该靠近、什么时候该退半步。这种「刚刚好」是很多人学不来的高级：你不是没有情绪，你是把情绪熨平了才拿出来。',
+    strength:'极强的边界感与审美判断，你选的人、选的物、说的话，很少出错。',
+    egg:'你心里有一整套「绝不将就」的清单，只是从来不拿出来给人看。',
+    glow:'#FBF1EE', accent:'#DE9AA2',
+    svg:{type:'petals', layers:[
+      {n:3,rx:27,ry:40,dist:19,rot:0,fill:'#E7949E'},
+      {n:3,rx:17,ry:30,dist:6,rot:60,fill:'#F3B6BD'}
+    ], center:null}
+  },
+  {
+    id:'向日葵', en:'Helianthus annuus', latin:'Sunflower', club:'A', no:4,
+    keys:['直给','热烈','行动派'],
+    line:'你不需要被照亮，你本身就是光源。',
+    why:'你不喜欢绕。喜欢就说，想做就做，难过也只难过一小会儿。你的能量是会传染的——跟你待在一起的人，会莫名其妙觉得日子还有盼头。你不是没心没肺，你只是选择把力气花在往前走。',
+    strength:'极强的启动能力和感染力，你永远是那个把「要不我们试试」说出口的人。',
+    egg:'你嘴上说「随便」，其实心里早想好了，还偷偷做过攻略。',
+    glow:'#FCF6E4', accent:'#EDB53F',
+    svg:{type:'petals', layers:[
+      {n:20,rx:8,ry:23,dist:32,rot:0,fill:'#F2B33D'},
+      {n:20,rx:7,ry:19,dist:26,rot:9,fill:'#F7C95E'}
+    ], center:{r:16,fill:'#6E4B2A',r2:11,fill2:'#5A3A20'}}
+  },
+  {
+    id:'睡莲', en:'Nymphaea tetragona', latin:'Water Lily', club:'C', no:5,
+    keys:['内省','抽离','自洽'],
+    line:'你不争不抢，但你有自己的一整片湖。',
+    why:'你需要大量的独处来充电。热闹很好，但你更享受热闹散去之后，一个人待着的那段时间。你的内心有一片很安静的水面，很多事你想通了，也不打算解释。',
+    strength:'极强的自我修复能力，别人还在原地打转时，你已经把自己收拾干净了。',
+    egg:'你常在洗澡、走路、发呆时想通人生大事，正式坐下来反而一片空白。',
+    glow:'#F2F6F1', accent:'#8FB6A0',
+    svg:{type:'petals', layers:[
+      {n:8,rx:17,ry:30,dist:30,rot:0,fill:'#F7DDE4'},
+      {n:8,rx:14,ry:24,dist:20,rot:22,fill:'#F1C3D2'},
+      {n:6,rx:10,ry:16,dist:10,rot:0,fill:'#E9AEC1'}
+    ], center:{r:6,fill:'#F5E4B8'}}
+  },
+  {
+    id:'山茶花', en:'Camellia japonica', latin:'Camellia', club:'D', no:6,
+    keys:['坚韧','体面','理想主义'],
+    line:'你温柔，但你的温柔里有骨头。',
+    why:'你看起来温和好说话，其实底线硬得像石头。你可以退让很多次，但有些事你一步都不会让——那通常是你认为「本来就应该如此」的事。你不争，但你不服。',
+    strength:'极强的原则感与耐力，你能把一件对的事坚持很久，也能把一段关系守得很稳。',
+    egg:'你放弃一段关系或一件事时非常干脆。别人以为你突然变了，其实你想了很久。',
+    glow:'#FBEFEF', accent:'#E08A8F',
+    svg:{type:'petals', layers:[
+      {n:7,rx:24,ry:26,dist:28,rot:0,fill:'#E88E93'},
+      {n:7,rx:18,ry:21,dist:18,rot:26,fill:'#F2AEB0'},
+      {n:5,rx:12,ry:15,dist:9,rot:10,fill:'#F7CDCB'}
+    ], center:{r:8,fill:'#F3DCA8'}}
+  },
+  {
+    id:'风铃草', en:'Campanula medium', latin:'Bellflower', club:'B', no:7,
+    keys:['轻盈','感恩','随遇而安'],
+    line:'你把日子过成风，风从不跟世界较劲。',
+    why:'你不太较劲。计划被打乱你会难过三秒，然后开始想「那这样也挺好」。你的松弛不是没追求，是你很早就明白，很多事情不值得耗掉一整个自己。',
+    strength:'极高的适应力与情绪弹性，生活怎么推你，你都能找到一个舒服的姿势站稳。',
+    egg:'你的相册里存了很多「没用但很好看」的东西：云、路灯、别人家的猫。',
+    glow:'#F1F3F8', accent:'#9FB2DC',
+    svg:{type:'bells'}
+  },
+  {
+    id:'鸢尾', en:'Iris tectorum', latin:'Iris', club:'C', no:8,
+    keys:['思辨','审美','距离感'],
+    line:'你站得稍远一点，所以看得比别人清楚一点。',
+    why:'你习惯先观察再表态。你脑子里常有一套别人听不见的分析，喜欢把感受拆开看清楚，再决定要不要说。你看起来有点远，其实只是谨慎——你不是冷，你是在确认值不值得。',
+    strength:'极强的洞察力与审美品味，你总能第一眼看出「哪里不太对」。',
+    egg:'你会在心里给每个人默默打分，但从不说，也从不因此对谁不好。',
+    glow:'#F2F1F8', accent:'#9189C8',
+    svg:{type:'petals', layers:[
+      {n:3,rx:22,ry:34,dist:27,rot:0,fill:'#8B84C6'},
+      {n:3,rx:14,ry:30,dist:14,rot:60,fill:'#A9A2DA'},
+      {n:3,rx:8,ry:14,dist:6,rot:30,fill:'#F0D07A'}
+    ], center:null}
+  },
+  {
+    id:'栀子', en:'Gardenia jasminoides', latin:'Gardenia', club:'B', no:9,
+    keys:['纯挚','念旧','深情'],
+    line:'你把时间过成了香气，闻一下就回到从前。',
+    why:'你记性太好，尤其是在意的人和事。一首歌、一个季节的味道，就能把你带回很多年前。你不是放不下，你只是舍不得——那些认真过的时刻，你都想替它们留个位置。',
+    strength:'极强的记忆与情感浓度，被你认真对待过的人，很难忘掉你。',
+    egg:'你留着很多「应该扔掉」的东西：旧车票、坏掉的耳机、别人随手写的纸条。',
+    glow:'#FBF9EE', accent:'#D9C067',
+    svg:{type:'petals', layers:[
+      {n:6,rx:22,ry:26,dist:26,rot:0,fill:'#FFFDF4'},
+      {n:6,rx:18,ry:21,dist:16,rot:30,fill:'#FBF6E5'},
+      {n:6,rx:12,ry:15,dist:7,rot:15,fill:'#F7F0D9'}
+    ], center:{r:7,fill:'#E9C97A'}}
+  },
+  {
+    id:'虞美人', en:'Papaver rhoeas', latin:'Poppy', club:'D', no:10,
+    keys:['敏感','浪漫','易碎'],
+    line:'你容易被世界弄疼，所以你比谁都懂得好看地活着。',
+    why:'你的感受比常人多一层。别人看到的是风景，你看到的是风景里的情绪。你容易被一句话打动，也容易被一句话伤到——但你还是愿意相信美好的东西，这一点很珍贵。',
+    strength:'极强的感受力与创造力，你能把说不清的情绪，变成很好看、很动人的东西。',
+    egg:'你哭点很低，但只在安全的人面前；在外面，你一滴眼泪都吝啬。',
+    glow:'#FBEFEC', accent:'#DB6F60',
+    svg:{type:'petals', layers:[
+      {n:4,rx:30,ry:32,dist:25,rot:0,fill:'#DE6F60',opacity:0.92},
+      {n:4,rx:22,ry:24,dist:17,rot:45,fill:'#E98A79'}
+    ], center:{r:11,fill:'#3E2B2A',r2:5,fill2:'#7A5B4A'}}
+  },
+  {
+    id:'大丽花', en:'Dahlia pinnata', latin:'Dahlia', club:'A', no:11,
+    keys:['多面','张扬','戏剧感'],
+    line:'你不是情绪化，你只是活得太有颜色。',
+    why:'你有很多面，而且每一面都是真的。今天想安静，明天想热闹；上一秒在认真做事，下一秒在发疯。你不觉得这叫矛盾，你觉得这才叫活着——单薄的人生你过不来。',
+    strength:'极强的表现力与切换能力，你适合站在有光的地方，也扛得住那束光。',
+    egg:'你的衣柜里没有「统一风格」，但你每次出门都意外地好看。',
+    glow:'#FBF0F3', accent:'#D2687F',
+    svg:{type:'petals', layers:[
+      {n:12,rx:11,ry:26,dist:32,rot:0,fill:'#D2687F'},
+      {n:10,rx:10,ry:22,dist:23,rot:16,fill:'#E0839A'},
+      {n:8,rx:8,ry:17,dist:14,rot:8,fill:'#EFA7B7'}
+    ], center:{r:6,fill:'#F6D9A8'}}
+  },
+  {
+    id:'紫罗兰', en:'Matthiola incana', latin:'Violet', club:'B', no:12,
+    keys:['细腻','观察者','不响'],
+    line:'你的好不响，但它在。',
+    why:'你常是站在旁边的那一个。你不抢话，但你什么都看见了：谁今天不太高兴，谁在硬撑，谁的话里有话。你的温柔是安静的，不邀功，也不解释。',
+    strength:'极强的细节感知力与可靠性，把事情交给你，是最让人放心的那种放心。',
+    egg:'你常常在心里替别人打完一整场架，现实中一句话都没说。',
+    glow:'#F4F1F9', accent:'#9C89C9',
+    svg:{type:'petals', layers:[
+      {n:5,rx:20,ry:23,dist:21,rot:0,fill:'#9C89C9'},
+      {n:5,rx:14,ry:18,dist:11,rot:36,fill:'#B4A4DA'}
+    ], center:{r:6,fill:'#F2D583'}}
+  },
+  {
+    id:'桔梗', en:'Platycodon grandiflorus', latin:'Balloon Flower', club:'C', no:13,
+    keys:['清醒','决断','深情不语'],
+    line:'你看得太清楚，所以学会了轻轻地放手。',
+    why:'你想得很清楚，也接受得很干脆。你能在心里把一件事推到最坏的结果，然后平静地说「没关系」。你的柔软藏在很深的判断之后，不是没有，是不轻易给。',
+    strength:'极强的决断力与抗压能力，越是需要有人拍板的时刻，你越靠得住。',
+    egg:'你说「我不在乎」的次数，和你偷偷在意的次数，其实一样多。',
+    glow:'#EFF2F8', accent:'#7E97CA',
+    svg:{type:'petals', layers:[
+      {n:5,rx:16,ry:27,dist:23,rot:0,fill:'#7E97CA'},
+      {n:5,rx:11,ry:19,dist:12,rot:36,fill:'#9DB2DC'}
+    ], center:{r:7,fill:'#F2E3B0'}}
+  },
+  {
+    id:'水仙', en:'Narcissus tazetta', latin:'Narcissus', club:'C', no:14,
+    keys:['自我','清高','独立'],
+    line:'你不需要观众，你自己就是自己的知己。',
+    why:'你不太需要别人的认可。你有自己的一套标准，而且真心相信它。别人觉得你有点傲，其实你只是不愿意为了合群，去委屈自己的审美和判断。',
+    strength:'极强的自我驱动力与个人风格，你很难被环境同化，也很难被讨好收买。',
+    egg:'你独处时话最多——跟自己聊天能聊一小时，还挺尽兴。',
+    glow:'#F7F6EE', accent:'#D9CB8B',
+    svg:{type:'petals', layers:[
+      {n:6,rx:15,ry:26,dist:25,rot:0,fill:'#FFFDF0'},
+      {n:6,rx:11,ry:20,dist:15,rot:30,fill:'#FCF6DF'}
+    ], center:{r:8,fill:'#E9A03C',r2:4,fill2:'#D2862A'}}
+  },
+  {
+    id:'玫瑰', en:'Rosa rugosa', latin:'Rose', club:'A', no:15,
+    keys:['浓烈','直接','爱憎分明'],
+    line:'你的刺是留给世界的，你的花是留给值得的人。',
+    why:'你不做半糖的事。喜欢就是全部，讨厌也藏不住。你的爱有重量，靠近你的人会觉得自己被认真对待过。当然，你的刺也是真的——那是你保护真心的方式。',
+    strength:'极强的行动力与忠诚度，你认定的人和事，你会护到底。',
+    egg:'你嘴上很硬，但对方随口提过的每个小愿望，你都记得。',
+    glow:'#FBEEF0', accent:'#CE5E6C',
+    svg:{type:'petals', layers:[
+      {n:5,rx:24,ry:26,dist:25,rot:0,fill:'#CE5E6C'},
+      {n:5,rx:19,ry:21,dist:16,rot:72,fill:'#DC7C87'},
+      {n:5,rx:13,ry:16,dist:7,rot:36,fill:'#E99AA1'}
+    ], center:{r:6,fill:'#B94A58'}}
+  },
+  {
+    id:'波斯菊', en:'Cosmos bipinnatus', latin:'Cosmos', club:'D', no:16,
+    keys:['自由','随性','不设限'],
+    line:'你不追光，你随风走，风到哪儿你就美到哪儿。',
+    why:'你讨厌被安排。你喜欢「走着看」，喜欢临时改主意，喜欢那种没有目的地的下午。你的快乐很便宜，一阵风、一片云就够了——这不是没野心，是你知道什么最值。',
+    strength:'极强的开放性与生命力，别人怕变化，你在变化里反而活得最好。',
+    egg:'你收藏了一堆「以后要去」的地方，一个都还没去，但光是想想就开心。',
+    glow:'#FBF2F1', accent:'#E690A3',
+    svg:{type:'petals', layers:[
+      {n:8,rx:11,ry:28,dist:30,rot:0,fill:'#E690A3'},
+      {n:8,rx:9,ry:22,dist:20,rot:22,fill:'#F0B0BC'}
+    ], center:{r:7,fill:'#E7C25C'}}
+  },
+  {
+    id:'小苍兰', en:'Freesia refracta', latin:'Freesia', club:'D', no:17,
+    keys:['清新','好奇','轻盈'],
+    line:'你对世界一直好奇，所以世界对你一直新鲜。',
+    why:'你对世界还保持着一种新鲜的兴趣。你会为一杯好喝的咖啡开心半天，也会认真研究一个完全没用的小知识。你身上有种「刚洗过」的干净感，让人不自觉想靠近。',
+    strength:'极强的学习欲与轻盈感，你是那种越相处越舒服、越久越舍不得的人。',
+    egg:'你的搜索记录里全是「为什么……」，其中一半没有答案，你也不在意。',
+    glow:'#FCF8E8', accent:'#EBCB78',
+    svg:{type:'petals', layers:[
+      {n:6,rx:14,ry:28,dist:24,rot:0,fill:'#F1CE72'},
+      {n:6,rx:10,ry:18,dist:12,rot:30,fill:'#F7E1A0'}
+    ], center:{r:5,fill:'#E8B94F'}}
+  }
+];
+
+/* ================= 40 道题 ================= */
+/* f = 主花（+3），副花由同簇下一朵自动补（+1） */
+const QUESTIONS = [
+  {q:'周末早上醒来，发现今天没有任何安排，你的第一反应是——', o:[
+    {t:'立刻约人出门，一天空着太浪费了', f:'向日葵'},
+    {t:'太好了，可以慢慢煮杯咖啡、收拾屋子', f:'洋甘菊'},
+    {t:'躺着，先把手机刷到没电再说', f:'波斯菊'},
+    {t:'开始想：是不是有什么事被我忘了', f:'鸢尾'}
+  ]},
+  {q:'群里有人发了条很冷的笑话，只有你回了。你会——', o:[
+    {t:'再补一句更冷的，把气氛炒热', f:'大丽花'},
+    {t:'私聊对方「我觉得挺好笑的」，怕他尴尬', f:'紫罗兰'},
+    {t:'回完就后悔，想把那条消息撤回', f:'虞美人'},
+    {t:'其实没觉得好笑，只是不想让场面冷掉', f:'山茶花'}
+  ]},
+  {q:'朋友临时取消今晚的约，你的第一感受是——', o:[
+    {t:'有点失落，但马上安排别的事', f:'风铃草'},
+    {t:'太好了，我可以做自己的事了', f:'睡莲'},
+    {t:'不太爽，会直接说「你下次早点讲」', f:'玫瑰'},
+    {t:'先问一句，是不是出什么事了', f:'洋甘菊'}
+  ]},
+  {q:'在餐厅吃到一份很难吃的菜，你会——', o:[
+    {t:'直接跟服务员说，不行就换一份', f:'玫瑰'},
+    {t:'忍着吃完，回去再吐槽', f:'紫罗兰'},
+    {t:'拍下来发给朋友，当段子讲', f:'大丽花'},
+    {t:'默默记下这家店，以后不来了', f:'桔梗'}
+  ]},
+  {q:'买衣服的时候，你最看重——', o:[
+    {t:'穿上是不是立刻有存在感', f:'牡丹'},
+    {t:'面料和做工，细节经不经得起看', f:'郁金香'},
+    {t:'舒服，能穿一整个夏天', f:'波斯菊'},
+    {t:'特别，最好别撞衫', f:'水仙'}
+  ]},
+  {q:'一场聚会里，你通常是——', o:[
+    {t:'组局的那个，负责让所有人都玩到', f:'牡丹'},
+    {t:'站在角落，和一个人聊得很深', f:'栀子'},
+    {t:'全场串场，谁都能聊两句', f:'向日葵'},
+    {t:'到得早、走得也早的那个', f:'睡莲'}
+  ]},
+  {q:'有人当众夸你，你的反应是——', o:[
+    {t:'大方接受：「谢谢，我也觉得」', f:'水仙'},
+    {t:'有点不好意思，赶紧夸回去', f:'洋甘菊'},
+    {t:'表面淡定，心里回放三天', f:'虞美人'},
+    {t:'顺势把话题转到别人身上', f:'紫罗兰'}
+  ]},
+  {q:'你的手机相册里，最多的是——', o:[
+    {t:'和朋友的合照', f:'向日葵'},
+    {t:'天空、花、光、路边的猫', f:'小苍兰'},
+    {t:'截图：想做的事、想去的地方', f:'鸢尾'},
+    {t:'各种票据、备忘、待办清单', f:'山茶花'}
+  ]},
+  {q:'计划好的旅行前一晚下暴雨，你会——', o:[
+    {t:'照去，雨里也有雨里的好玩', f:'大丽花'},
+    {t:'重新规划，改成室内行程', f:'郁金香'},
+    {t:'有点崩，但还是会出门', f:'虞美人'},
+    {t:'干脆退票，改天再说', f:'波斯菊'}
+  ]},
+  {q:'你难过的时候，最想做的是——', o:[
+    {t:'找人说话，把情绪全倒出来', f:'玫瑰'},
+    {t:'一个人待着，睡一觉', f:'睡莲'},
+    {t:'出门走走，看人来人往', f:'风铃草'},
+    {t:'写下来，或者做点手工', f:'栀子'}
+  ]},
+  {q:'收到一份不太喜欢的礼物，你会——', o:[
+    {t:'客气但明确地表达，不让对方误会', f:'郁金香'},
+    {t:'很高兴地收下，回家放着', f:'风铃草'},
+    {t:'演得特别开心，怕对方失望', f:'虞美人'},
+    {t:'当场就想好怎么回礼', f:'山茶花'}
+  ]},
+  {q:'同事把你的功劳揽走了，你会——', o:[
+    {t:'当场把话说明白', f:'玫瑰'},
+    {t:'不吵，但以后不跟他合作', f:'桔梗'},
+    {t:'找机会让领导知道真相', f:'鸢尾'},
+    {t:'算了，反正我做的时候是开心的', f:'小苍兰'}
+  ]},
+  {q:'你更喜欢的周末是——', o:[
+    {t:'一场说走就走的短途', f:'波斯菊'},
+    {t:'在家把房间彻底整理一遍', f:'郁金香'},
+    {t:'去逛展、看演出、拍照', f:'大丽花'},
+    {t:'一整天不开口说话', f:'睡莲'}
+  ]},
+  {q:'第一次见面，别人对你的印象常常是——', o:[
+    {t:'好相处，很好聊', f:'风铃草'},
+    {t:'有点距离感，但很有礼貌', f:'郁金香'},
+    {t:'安静，看着不太好接近', f:'水仙'},
+    {t:'温柔，说话轻轻的', f:'洋甘菊'}
+  ]},
+  {q:'你最容易被打动的是——', o:[
+    {t:'有人记得你随口说过的小事', f:'栀子'},
+    {t:'有人在你撑不住的时候替你顶上', f:'山茶花'},
+    {t:'有人只对你好，不讲道理', f:'玫瑰'},
+    {t:'一道光、一句歌词、一个瞬间', f:'虞美人'}
+  ]},
+  {q:'决定一件事，你通常——', o:[
+    {t:'想清楚利弊再动手', f:'鸢尾'},
+    {t:'先做起来，边做边改', f:'向日葵'},
+    {t:'问问在意的人怎么看', f:'洋甘菊'},
+    {t:'凭直觉，第一感觉很少错', f:'桔梗'}
+  ]},
+  {q:'你的桌面或房间，通常是——', o:[
+    {t:'乱中有序，我知道每样东西在哪', f:'波斯菊'},
+    {t:'干净，东西都有固定位置', f:'郁金香'},
+    {t:'有很多小摆件和回忆', f:'栀子'},
+    {t:'看心情，一阵一阵地收拾', f:'大丽花'}
+  ]},
+  {q:'朋友失恋了，你会——', o:[
+    {t:'陪她骂，骂到爽', f:'玫瑰'},
+    {t:'安静陪着，递纸巾', f:'洋甘菊'},
+    {t:'带她出门，吃好吃的、见新的人', f:'向日葵'},
+    {t:'帮她分析这段关系到底哪里出了问题', f:'鸢尾'}
+  ]},
+  {q:'你发朋友圈的频率是——', o:[
+    {t:'一天三条，什么都想发', f:'大丽花'},
+    {t:'一个月一条，只挑最值得的', f:'郁金香'},
+    {t:'只发风景和歌，几乎不发人', f:'睡莲'},
+    {t:'基本不发，但会偷偷看谁点赞', f:'紫罗兰'}
+  ]},
+  {q:'排长队的时候，你在做什么——', o:[
+    {t:'观察前面的人，猜他们的故事', f:'鸢尾'},
+    {t:'刷手机，或者跟旁边的人聊起来', f:'向日葵'},
+    {t:'有点烦躁，开始算还要等多久', f:'山茶花'},
+    {t:'发呆，脑子里放电影', f:'虞美人'}
+  ]},
+  {q:'你更害怕哪一种——', o:[
+    {t:'被淹没在人群里，没人记得我', f:'牡丹'},
+    {t:'被看穿，被人知道我其实很在意', f:'水仙'},
+    {t:'被困住，什么都不能改变', f:'波斯菊'},
+    {t:'被辜负，认真错付了', f:'栀子'}
+  ]},
+  {q:'有人向你借钱，数目不小，你会——', o:[
+    {t:'问清楚用途，再决定借不借', f:'桔梗'},
+    {t:'心里不想借，嘴上说不出拒绝', f:'洋甘菊'},
+    {t:'直接说「我不借人钱」，很干脆', f:'玫瑰'},
+    {t:'借，但这件事会记很久', f:'山茶花'}
+  ]},
+  {q:'你买东西的风格是——', o:[
+    {t:'看中就买，回家再想', f:'大丽花'},
+    {t:'比价、看评价，还会做个表', f:'鸢尾'},
+    {t:'买最喜欢的那个，贵一点没关系', f:'郁金香'},
+    {t:'常常买些没用但可爱的小东西', f:'小苍兰'}
+  ]},
+  {q:'团队分配任务的时候，你倾向于——', o:[
+    {t:'主动认领最难的，我来', f:'牡丹'},
+    {t:'挑自己擅长的，稳稳做完', f:'山茶花'},
+    {t:'谁需要帮忙，我就补上', f:'栀子'},
+    {t:'先把流程理清楚，再分工', f:'桔梗'}
+  ]},
+  {q:'你笑起来——', o:[
+    {t:'很大声，隔桌都能听见', f:'向日葵'},
+    {t:'嘴角动一下，眼睛先笑', f:'小苍兰'},
+    {t:'笑得好看，常被人说「你笑起来真好看」', f:'大丽花'},
+    {t:'很少笑出声，但一笑就停不下来', f:'睡莲'}
+  ]},
+  {q:'深夜里，你最容易想起——', o:[
+    {t:'那些没做成的事', f:'桔梗'},
+    {t:'某个很久没联系的人', f:'栀子'},
+    {t:'明天的待办清单', f:'山茶花'},
+    {t:'一段说不清的遗憾', f:'虞美人'}
+  ]},
+  {q:'你更喜欢哪种天气——', o:[
+    {t:'大晴天，晒得人睁不开眼', f:'向日葵'},
+    {t:'小雨，空气里有味道', f:'小苍兰'},
+    {t:'阴天，风大，云跑得很快', f:'波斯菊'},
+    {t:'雪天，安静，世界像被盖住了', f:'睡莲'}
+  ]},
+  {q:'别人说你「太敏感」，你会——', o:[
+    {t:'承认，而且觉得这是好事', f:'虞美人'},
+    {t:'有点受伤，但笑着说「我知道」', f:'洋甘菊'},
+    {t:'不服：我只是观察得比较细', f:'紫罗兰'},
+    {t:'无所谓，你懂什么', f:'水仙'}
+  ]},
+  {q:'你理想中的家是——', o:[
+    {t:'大、亮，客人一来就坐得下', f:'牡丹'},
+    {t:'每个角落都有我挑的东西', f:'郁金香'},
+    {t:'有院子，种很多花', f:'小苍兰'},
+    {t:'小一点，安静，只有我', f:'睡莲'}
+  ]},
+  {q:'面对不喜欢的人，你会——', o:[
+    {t:'保持礼貌，但绝不深交', f:'山茶花'},
+    {t:'装不出来，脸色会写明白', f:'水仙'},
+    {t:'还能聊，但心里早就划了线', f:'桔梗'},
+    {t:'尽量避开，不想浪费情绪', f:'风铃草'}
+  ]},
+  {q:'你更擅长——', o:[
+    {t:'把气氛搞热', f:'大丽花'},
+    {t:'让人安心', f:'洋甘菊'},
+    {t:'把事情做漂亮', f:'郁金香'},
+    {t:'看穿一个人', f:'鸢尾'}
+  ]},
+  {q:'一件很久没有结果的事，你会——', o:[
+    {t:'不甘心，再试一次', f:'牡丹'},
+    {t:'接受，然后翻篇', f:'桔梗'},
+    {t:'换个方式，总能成', f:'向日葵'},
+    {t:'先放着，可能哪天就顺了', f:'波斯菊'}
+  ]},
+  {q:'你的包里，通常有——', o:[
+    {t:'一堆小票和用不上但舍不得扔的东西', f:'栀子'},
+    {t:'整理得很好，卡和现金分区放', f:'郁金香'},
+    {t:'口红、香水、镜子', f:'大丽花'},
+    {t:'一本书，或者一支笔', f:'紫罗兰'}
+  ]},
+  {q:'听到一首很好听的歌，你会——', o:[
+    {t:'立刻分享给三个人', f:'大丽花'},
+    {t:'单曲循环，听到腻为止', f:'虞美人'},
+    {t:'查歌手、查专辑、查创作背景', f:'鸢尾'},
+    {t:'存起来，留到某个时刻自己听', f:'睡莲'}
+  ]},
+  {q:'你最受不了别人——', o:[
+    {t:'虚伪，当面一套背后一套', f:'玫瑰'},
+    {t:'没分寸，什么都要管', f:'郁金香'},
+    {t:'吵闹，不给人留一点安静', f:'水仙'},
+    {t:'敷衍，说话不算数', f:'山茶花'}
+  ]},
+  {q:'如果明天不用上班，你今晚会——', o:[
+    {t:'出门，玩到很晚', f:'大丽花'},
+    {t:'早睡，明天要好好过一整天', f:'水仙'},
+    {t:'熬夜，反正明天可以补觉', f:'波斯菊'},
+    {t:'做点一直想做的事，安静地', f:'小苍兰'}
+  ]},
+  {q:'对于「被需要」这件事——', o:[
+    {t:'很喜欢，被需要让我有位置', f:'牡丹'},
+    {t:'有点怕，怕自己扛不住', f:'洋甘菊'},
+    {t:'无所谓，我先照顾好自己', f:'水仙'},
+    {t:'希望有人需要我，但别太黏', f:'风铃草'}
+  ]},
+  {q:'一段关系里，你最在意——', o:[
+    {t:'对方是不是真的懂我', f:'栀子'},
+    {t:'两个人是不是都在往前走', f:'桔梗'},
+    {t:'有没有心动，够不够热烈', f:'玫瑰'},
+    {t:'相处是不是舒服、不累', f:'风铃草'}
+  ]},
+  {q:'你现在，最想对自己说——', o:[
+    {t:'再大胆一点，别怕', f:'牡丹'},
+    {t:'慢一点，别把自己逼太紧', f:'洋甘菊'},
+    {t:'你做得已经很好了', f:'山茶花'},
+    {t:'别再委屈自己了', f:'水仙'}
+  ]},
+  {q:'如果把自己比作一种天气，你觉得是——', o:[
+    {t:'正午的太阳，直接、烫', f:'向日葵'},
+    {t:'四月的风，软的、带香味', f:'小苍兰'},
+    {t:'雨后的傍晚，干净、有点凉', f:'紫罗兰'},
+    {t:'凌晨的海，安静、深', f:'睡莲'}
+  ]}
+];
+/* ================= 兑换码 ================= */
+const CODES = ['BLOOM2026', 'PETALS88', 'HUAYU0520', 'FLORA888'];
+const LS_KEY = 'flower_unlocked_v1';
+
+const state = { idx: 0, answers: [], locked: false };
+const $ = (sel, root) => (root || document).querySelector(sel);
+
+/* ================= 花朵 SVG ================= */
+function bell(x, y, sc, rot, fill) {
+  return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${sc})">
+    <path d="M0,-22 C12,-22 17,-8 17,4 C17,17 8,25 0,25 C-8,25 -17,17 -17,4 C-17,-8 -12,-22 0,-22 Z" fill="${fill}"/>
+    <path d="M0,-22 C5,-8 5,10 0,25 C-5,10 -5,-8 0,-22 Z" fill="rgba(255,255,255,.46)"/>
+    <ellipse cx="0" cy="25" rx="7" ry="3" fill="${fill}" opacity=".88"/>
+  </g>`;
+}
+
+function flowerSVG(f, size) {
+  size = size || 100;
+  let inner = '';
+  if (f.svg.type === 'bells') {
+    inner =
+      `<path d="M92 174 C93 148 90 120 89 100" stroke="#93A791" stroke-width="2.2" fill="none" opacity=".85"/>` +
+      `<path d="M89 132 C81 120 73 102 67 84" stroke="#93A791" stroke-width="1.7" fill="none" opacity=".78"/>` +
+      `<path d="M90 118 C100 102 108 82 113 68" stroke="#93A791" stroke-width="1.7" fill="none" opacity=".78"/>` +
+      bell(65, 76, 0.62, -18, '#AFC2EA') +
+      bell(116, 64, 0.54, 16, '#C3D0EE') +
+      bell(90, 101, 1.02, 0, '#9DB2DF');
+  } else {
+    const layers = f.svg.layers || [];
+    layers.forEach(function (L) {
+      for (let i = 0; i < L.n; i++) {
+        const a = (L.rot || 0) + (i * 360) / L.n;
+        inner += `<g transform="translate(90,92) rotate(${a})"><ellipse cx="0" cy="${-L.dist}" rx="${L.rx}" ry="${L.ry}" fill="${L.fill}" opacity="${L.opacity == null ? 1 : L.opacity}"/></g>`;
+      }
+    });
+    if (f.svg.center) {
+      const c = f.svg.center;
+      inner += `<circle cx="90" cy="92" r="${c.r}" fill="${c.fill}"/>`;
+      if (c.r2) inner += `<circle cx="90" cy="92" r="${c.r2}" fill="${c.fill2 || c.fill}"/>`;
+    }
+  }
+  return `<svg viewBox="0 0 180 180" width="${size}" height="${size}" role="img" aria-label="${f.id}">${inner}</svg>`;
+}
+
+/* ================= 屏幕切换 ================= */
+function show(sel) {
+  Array.prototype.forEach.call(document.querySelectorAll('.screen'), function (s) {
+    s.classList.remove('active');
+  });
+  $(sel).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+/* ================= 首页 ================= */
+function renderStrip() {
+  const picks = ['洋甘菊', '郁金香', '牡丹', '睡莲', '小苍兰'];
+  const strip = $('#flowerStrip');
+  strip.innerHTML = picks.map(function (id) {
+    const f = FLOWERS.filter(function (x) { return x.id === id; })[0];
+    return flowerSVG(f, 52);
+  }).join('');
+}
+
+function setGateMsg(text, ok) {
+  const el = $('#gateMsg');
+  el.textContent = text;
+  el.classList.toggle('ok', !!ok);
+}
+
+function shakeGate() {
+  const g = $('#gate');
+  g.classList.remove('shake');
+  void g.offsetWidth;
+  g.classList.add('shake');
+}
+
+function unlockSuccess() {
+  $('#gate').classList.add('unlocked');
+  $('#enterWrap').classList.add('show');
+  setTimeout(function () { $('#gate').style.display = 'none'; }, 460);
+}
+
+function tryUnlock() {
+  const raw = $('#codeInput').value.trim().toUpperCase().replace(/\s+/g, '');
+  if (!raw) { setGateMsg('请先输入兑换码'); shakeGate(); return; }
+  if (CODES.indexOf(raw) === -1) {
+    setGateMsg('兑换码不正确，请核对后重试');
+    shakeGate();
+    return;
+  }
+  try { localStorage.setItem(LS_KEY, '1'); } catch (e) {}
+  setGateMsg('兑换成功，正在为你开启…', true);
+  $('#unlockBtn').disabled = true;
+  setTimeout(unlockSuccess, 360);
+}
+
+/* ================= 答题 ================= */
+function renderQuestion() {
+  const q = QUESTIONS[state.idx];
+  const pad = String(state.idx + 1).padStart(2, '0');
+  $('#qNow').textContent = pad;
+  $('#qNum').textContent = 'QUESTION ' + pad;
+  $('#bar').style.width = ((state.idx + 1) / QUESTIONS.length) * 100 + '%';
+  $('#qTitle').textContent = q.q;
+
+  const box = $('#opts');
+  box.innerHTML = '';
+  q.o.forEach(function (o, i) {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.type = 'button';
+    btn.style.animationDelay = (i * 55 + 40) + 'ms';
+    btn.innerHTML = '<span class="key">' + 'ABCD'[i] + '</span><span class="txt"></span>';
+    btn.querySelector('.txt').textContent = o.t;
+    if (state.answers[state.idx] === i) btn.classList.add('chosen');
+    btn.addEventListener('click', function () { choose(i); });
+    box.appendChild(btn);
+  });
+
+  $('#backBtn').disabled = state.idx === 0;
+}
+
+function choose(i) {
+  if (state.locked) return;
+  const btns = $('#opts').children;
+  if (!btns[i]) return;
+  state.locked = true;
+  state.answers[state.idx] = i;
+  Array.prototype.forEach.call(btns, function (b) { b.classList.remove('chosen'); });
+  btns[i].classList.add('chosen');
+
+  const last = state.idx === QUESTIONS.length - 1;
+  setTimeout(function () {
+    state.locked = false;
+    if (!last) {
+      state.idx++;
+      renderQuestion();
+    } else {
+      finish();
+    }
+  }, 260);
+}
+
+function goPrev() {
+  if (state.locked || state.idx === 0) return;
+  state.idx--;
+  renderQuestion();
+}
+
+function finish() {
+  $('#bar').style.width = '100%';
+  $('#loadingFlower').innerHTML = flowerSVG(FLOWERS[1], 92);
+  show('#screen-loading');
+  setTimeout(function () {
+    renderResult();
+  }, 1600);
+}
+
+/* ================= 计分 ================= */
+function buildClubMap() {
+  const map = {};
+  FLOWERS.forEach(function (f) {
+    if (!map[f.club]) map[f.club] = [];
+    map[f.club].push(f);
+  });
+  return map;
+}
+
+function calcResult() {
+  const clubs = buildClubMap();
+  const subOf = function (id) {
+    const f = FLOWERS.filter(function (x) { return x.id === id; })[0];
+    const arr = clubs[f.club];
+    const i = arr.map(function (x) { return x.id; }).indexOf(id);
+    return arr[(i + 1) % arr.length].id;
+  };
+
+  const stat = {};
+  FLOWERS.forEach(function (f) { stat[f.id] = { m: 0, s: 0, maxM: 0, maxS: 0 }; });
+
+  QUESTIONS.forEach(function (q) {
+    q.o.forEach(function (o) {
+      stat[o.f].maxM += 3;
+      stat[subOf(o.f)].maxS += 1;
+    });
+  });
+
+  state.answers.forEach(function (ai, qi) {
+    const o = QUESTIONS[qi] && QUESTIONS[qi].o[ai];
+    if (!o) return;
+    stat[o.f].m += 3;
+    stat[subOf(o.f)].s += 1;
+  });
+
+  return FLOWERS.map(function (f) {
+    const t = stat[f.id];
+    const max = t.maxM + t.maxS;
+    const score = max ? Math.min(1, (t.m + t.s) / max) : 0;
+    return { f: f, score: score, max: max };
+  }).sort(function (a, b) {
+    return b.score - a.score || a.f.no - b.f.no;
+  });
+}
+
+function pctOf(score) {
+  return Math.max(63, Math.min(99, Math.round(62 + 37 * score)));
+}
+
+/* ================= 结果 ================= */
+function renderResult() {
+  const list = calcResult();
+  const top = list[0].f;
+  const pct = pctOf(list[0].score);
+  const rest = list.slice(1, 3);
+  const clubs = buildClubMap();
+
+  const alsoHtml = rest.map(function (item) {
+    const f = item.f;
+    const w = Math.max(10, Math.min(94, Math.round((item.score / (list[0].score || 1)) * 84 + 6)));
+    return '<div class="also-item">' + flowerSVG(f, 22) +
+      '<span class="nm">' + f.id + '</span>' +
+      '<div class="track"><div class="fill" style="width:' + w + '%"></div></div>' +
+      '<span class="pc">' + pctOf(item.score) + '%</span></div>';
+  }).join('');
+
+  const bookHtml = FLOWERS.slice().sort(function (a, b) { return a.no - b.no; }).map(function (f) {
+    return '<div class="book-item' + (f.id === top.id ? ' on' : '') + '">' + flowerSVG(f, 36) +
+      '<span>' + f.id + '</span></div>';
+  }).join('');
+
+  $('#resultInner').innerHTML =
+    '<div class="result-eyebrow">YOUR FLOWER · 已解锁</div>' +
+    '<div class="card" style="--card-glow:' + top.glow + '">' +
+      '<div class="card-no">NO. ' + String(top.no).padStart(2, '0') + ' / 17 · 潜性格花谱</div>' +
+      '<div class="card-flower">' + flowerSVG(top, 132) + '</div>' +
+      '<h2 class="card-name">' + top.id + '</h2>' +
+      '<div class="card-en">' + top.en + '</div>' +
+      '<div class="card-keys">' + top.keys.map(function (k) { return '<span class="chip">#' + k + '</span>'; }).join('') + '</div>' +
+      '<div class="card-line">' + top.line + '</div>' +
+      '<div class="hr"></div>' +
+      '<div class="sec"><h4>为什么是这朵花</h4><p>' + top.why + '</p></div>' +
+      '<div class="sec"><h4>你的隐藏优势</h4><p>' + top.strength + '</p></div>' +
+      '<div class="sec egg"><h4>趣味彩蛋</h4><p>' + top.egg + '</p></div>' +
+      '<div class="match-row"><span>契合度</span><div class="match-track"><div class="match-fill" id="matchFill"></div></div><span>' + pct + '%</span></div>' +
+      '<div class="card-foot"><span class="logo"><i></i>潜性格花谱</span><span>40 题 · 生活向</span></div>' +
+    '</div>' +
+    '<div class="also"><h5>你身上还藏着</h5><div class="also-list">' + alsoHtml + '</div></div>' +
+    '<div class="result-actions">' +
+      '<button class="btn-solid" id="copyBtn">复制分享文案</button>' +
+      '<button class="btn-outline" id="againBtn">再测一次</button>' +
+    '</div>' +
+    '<div class="flowerbook"><h5>17 种花 · 完整花谱</h5><div class="book-grid">' + bookHtml + '</div></div>';
+
+  show('#screen-result');
+  setTimeout(function () {
+    const fill = $('#matchFill');
+    if (fill) fill.style.width = pct + '%';
+  }, 80);
+
+  $('#copyBtn').addEventListener('click', function () {
+    let text = '我的潜性格是「' + top.id + '」——' + top.line + '\n' +
+      top.keys.map(function (k) { return '#' + k; }).join(' ') + '\n' +
+      '你是哪朵花？来测测你的潜性格。';
+    if (/^http/.test(location.protocol)) text += '\n' + location.href;
+    copyText(text).then(function () {
+      toast('分享文案已复制，去粘贴吧');
+    }).catch(function () {
+      toast('复制失败，长按结果卡片手动复制');
+    });
+  });
+
+  $('#againBtn').addEventListener('click', function () {
+    state.idx = 0;
+    state.answers = [];
+    state.locked = false;
+    show('#screen-quiz');
+    renderQuestion();
+  });
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise(function (resolve, reject) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error('copy failed'));
+    } catch (e) {
+      reject(e);
+    }
+  });
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+}
+
+/* ================= 初始化 ================= */
+function init() {
+  renderStrip();
+
+  $('#unlockBtn').addEventListener('click', tryUnlock);
+  $('#codeInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') tryUnlock();
+  });
+  $('#codeInput').addEventListener('input', function () {
+    setGateMsg('');
+  });
+
+  $('#startBtn').addEventListener('click', function () {
+    state.idx = 0;
+    state.answers = [];
+    state.locked = false;
+    show('#screen-quiz');
+    renderQuestion();
+  });
+  $('#backBtn').addEventListener('click', goPrev);
+
+  document.addEventListener('keydown', function (e) {
+    if (!$('#screen-quiz').classList.contains('active')) return;
+    const map = { A: 0, B: 1, C: 2, D: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+    const k = e.key.toUpperCase();
+    if (map.hasOwnProperty(k)) { e.preventDefault(); choose(map[k]); }
+    else if (e.key === 'Backspace') { e.preventDefault(); goPrev(); }
+  });
+
+  let unlocked = false;
+  try { unlocked = localStorage.getItem(LS_KEY) === '1'; } catch (e) {}
+  if (unlocked) {
+    $('#gate').style.display = 'none';
+    $('#enterWrap').classList.add('show');
+  }
+}
+
+init();
+</script>
+</body>
+</html>
